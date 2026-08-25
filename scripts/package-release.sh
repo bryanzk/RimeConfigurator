@@ -86,5 +86,6 @@ mkdir -p "$ROOT/dist"
 find "$OUT_ROOT" -name '.DS_Store' -delete
 find "$OUT_ROOT" -name '._*' -delete
 xattr -cr "$OUT_ROOT" 2>/dev/null || true
+codesign --force --sign - "$APP"
 (cd "$OUT_ROOT" && ditto -c -k --norsrc --keepParent RimeConfigurator.app "$ZIP")
 echo "Built: $ZIP"
